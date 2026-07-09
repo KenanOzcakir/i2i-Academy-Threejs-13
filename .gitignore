@@ -1,0 +1,30 @@
+# --- Dependencies & build output (re-created, never committed) ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.sw?
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --- AI assistant tooling / config (kept out of the repo) ---
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.github/copilot-instructions.md

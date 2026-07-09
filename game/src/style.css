@@ -1,0 +1,115 @@
+/* Reset the browser defaults so the 3D canvas can fill the whole screen. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* no scrollbars — the game should fill the viewport */
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* #app is the stage: the WebGL canvas sits here, and in a later segment the
+   2D UI overlay (score / game over) will sit on top of it. */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Three.js creates the <canvas> for me. Making it a block element removes the
+   tiny gap browsers leave under inline elements. */
+canvas {
+  display: block;
+}
+
+/* ---------- 2D UI overlay (sits on top of the 3D canvas) ---------- */
+
+/* #ui covers the whole screen but ignores the mouse, so clicks/drags still
+   reach the game. Individual pieces (like the button) turn clicks back on. */
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #ffffff;
+  user-select: none; /* stop text from being accidentally highlighted */
+}
+
+/* Live score in the top-left corner. */
+#score {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* keeps it readable over any colour */
+}
+
+/* The Game Over panel is a centred, dimmed layer over the frozen scene. */
+#game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#game-over h1 {
+  margin: 0;
+  font-size: 64px;
+  color: #ff4d4d;
+}
+
+#game-over p {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* The button is the one overlay element that should receive clicks. */
+#restart-btn {
+  pointer-events: auto;
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #16171d;
+  background: #ffcc00; /* matches the player ball */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#restart-btn:hover {
+  background: #ffd633;
+}
+
+.hint {
+  opacity: 0.85;
+  font-size: 18px !important;
+}
+
+/* Little keyboard-key look for the "R" hint. */
+kbd {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: inherit;
+}
+
+/* Helper class I toggle from JS to show/hide the Game Over panel.
+   I need !important here: #game-over is styled with an ID selector
+   (display: flex), and in CSS an ID always out-ranks a plain class. Without
+   !important this rule would lose the fight and the panel would never actually
+   hide — it would just sit on screen forever. */
+.hidden {
+  display: none !important;
+}

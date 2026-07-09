@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Dodger — Three.js Game</title>
+  </head>
+  <body>
+    <!-- #app holds the WebGL canvas (added by Three.js) AND the 2D UI overlay
+         below, which sits on top of the canvas. -->
+    <div id="app">
+      <!-- The overlay is plain HTML/CSS drawn over the 3D scene. -->
+      <div id="ui">
+        <!-- Live score, always visible while playing. -->
+        <div id="score">Score: 0</div>
+
+        <!-- Game Over panel. Starts hidden; JS shows it when the player loses. -->
+        <div id="game-over" class="hidden">
+          <h1>Game Over</h1>
+          <p>Final score: <span id="final-score">0</span></p>
+          <button id="restart-btn">Restart</button>
+          <p class="hint">or press <kbd>R</kbd></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- type="module" lets me use import/export in my JS files. -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
